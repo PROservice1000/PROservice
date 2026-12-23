@@ -1,13 +1,13 @@
-/* Service worker do PRO Dashboard (escopo: apenas DASHBOARD-PROSERVICE_APP.html) */
-var CACHE = 'proservice-painel-v7';
-var PAGE = 'DASHBOARD-PROSERVICE_APP.html';
+/* Service worker do PRO Dashboard (escopo: apenas dashboard-imr.html) */
+var CACHE = 'imr-painel-v1';
+var PAGE = 'dashboard-imr.html';
 var SHELL = [
   PAGE,
-  'manifest-painel.json?v=7',
-  'icon-192.png?v=7',
-  'icon-512.png?v=7',
-  'icon-32.png?v=7',
-  'apple-touch-icon.png?v=7'
+  'manifest-painel.json?v=10',
+  'icon-192.png?v=10',
+  'icon-512.png?v=10',
+  'icon-32.png?v=10',
+  'apple-touch-icon.png?v=10'
 ];
 
 self.addEventListener('install', function (e) {
@@ -23,7 +23,7 @@ self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(keys.filter(function (k) {
-        return k.indexOf('proservice-painel-') === 0 && k !== CACHE;
+        return /^(imr|proservice)-painel-/.test(k) && k !== CACHE;
       }).map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
