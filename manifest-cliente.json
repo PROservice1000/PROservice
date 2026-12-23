@@ -1,7 +1,7 @@
 {
   "id": "./app-cliente.html",
-  "name": "IMR",
-  "short_name": "IMR",
+  "name": "IMR Agendamento",
+  "short_name": "IMR Agendamento",
   "description": "Instalações e Manutenções Residenciais — agende em poucos passos.",
   "start_url": "app-cliente.html",
   "display": "standalone",
