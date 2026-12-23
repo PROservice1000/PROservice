@@ -1,13 +1,15 @@
 /* Service worker do PRO Dashboard (escopo: apenas dashboard-imr.html) */
-var CACHE = 'imr-painel-v1';
+var CACHE = 'imr-painel-v3';
 var PAGE = 'dashboard-imr.html';
 var SHELL = [
   PAGE,
-  'manifest-painel.json?v=10',
-  'icon-192.png?v=10',
-  'icon-512.png?v=10',
-  'icon-32.png?v=10',
-  'apple-touch-icon.png?v=10'
+  'manifest-painel.json?v=12',
+  'icon-192.png?v=11',
+  'icon-512.png?v=11',
+  'icon-pc-192.png?v=12',
+  'icon-pc-512.png?v=12',
+  'icon-32.png?v=11',
+  'apple-touch-icon.png?v=11'
 ];
 
 self.addEventListener('install', function (e) {
