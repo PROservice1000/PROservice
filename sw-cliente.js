@@ -1,7 +1,7 @@
 /* IMR — Service Worker do aplicativo/cartão (modo offline).
    Guarda o shell do app em cache para o app abrir sem internet.
    Para atualizar o cache nas próximas versões, mude o número em CACHE. */
-var CACHE = 'imr-cliente-v3';
+var CACHE = 'imr-cliente-v4';
 var ASSETS = [
   'app-cliente.html',
   'cartao-digital-imr.html',
