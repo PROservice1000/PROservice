@@ -1,6 +1,6 @@
-/* Service worker do PRO Dashboard (escopo: apenas DASHBOARD-PROSERVICE_APP.html) */
+/* Service worker do IMR Dashboard (escopo: apenas DASHBOARD-IMR_APP.html) */
 var CACHE = 'imr-painel-v5';
-var PAGE = 'DASHBOARD-PROSERVICE_APP.html';
+var PAGE = 'DASHBOARD-IMR_APP.html';
 var SHELL = [
   PAGE,
   'manifest-painel.json?v=14',
@@ -25,7 +25,7 @@ self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(keys.filter(function (k) {
-        return /^(imr|proservice)-painel-/.test(k) && k !== CACHE;
+        return /^imr-painel-/.test(k) && k !== CACHE;
       }).map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );

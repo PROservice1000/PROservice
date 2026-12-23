@@ -1,6 +1,6 @@
-// Service worker do PRO Dashboard — rede primeiro, cache só como reserva offline.
+// Service worker do IMR Dashboard — rede primeiro, cache só como reserva offline.
 // Assim, quando você subir uma versão nova no GitHub, ela aparece sem ficar presa em versão antiga.
-const CACHE = 'pro-painel-v1';
+const CACHE = 'imr-painel-v1';
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));

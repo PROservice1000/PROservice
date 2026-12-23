@@ -1,4 +1,4 @@
-// sw.js — Service Worker único do PRO Service (Agendamento + Gerenciamento)
+// sw.js — Service Worker único da IMR (Agendamento + Gerenciamento)
 // Faz o "app shell" (HTML, ícones, manifests e as bibliotecas externas) abrir
 // mesmo SEM internet. Os DADOS ficam no Supabase e nunca são guardados aqui:
 // eles só carregam/salvam com conexão (evita dados velhos sobrescreverem os novos).
@@ -8,12 +8,12 @@
 // (Supabase JS e Chart.js) usa a cópia guardada primeiro, pois são versões fixas.
 
 const VERSAO = 'v8';
-const CACHE = 'proservice-app-' + VERSAO;
+const CACHE = 'imr-app-' + VERSAO;
 const TEMPO_REDE_MS = 6000; // se a rede passar disso, abre a cópia guardada
 
 const ARQUIVOS_LOCAIS = [
   './app-cliente.html',
-  './DASHBOARD-PROSERVICE_APP.html',
+  './DASHBOARD-IMR_APP.html',
   './manifest-cliente.json',
   './manifest-gerenciamento.json',
   './icon-192.png',
@@ -54,7 +54,7 @@ self.addEventListener('activate', (event) => {
     const nomes = await caches.keys();
     await Promise.all(
       nomes
-        .filter((n) => n.startsWith('proservice') && n !== CACHE) // limpa versões antigas
+        .filter((n) => n.startsWith('imr') && n !== CACHE) // limpa versões antigas
         .map((n) => caches.delete(n))
     );
     await self.clients.claim();
