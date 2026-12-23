@@ -1,13 +1,13 @@
-/* Service worker do PRO Dashboard (escopo: apenas dashboard-imr.html) */
-var CACHE = 'imr-painel-v3';
-var PAGE = 'dashboard-imr.html';
+/* Service worker do PRO Dashboard (escopo: apenas DASHBOARD-PROSERVICE_APP.html) */
+var CACHE = 'imr-painel-v5';
+var PAGE = 'DASHBOARD-PROSERVICE_APP.html';
 var SHELL = [
   PAGE,
-  'manifest-painel.json?v=12',
+  'manifest-painel.json?v=14',
   'icon-192.png?v=11',
   'icon-512.png?v=11',
-  'icon-pc-192.png?v=12',
-  'icon-pc-512.png?v=12',
+  'icon-pc-192.png?v=14',
+  'icon-pc-512.png?v=14',
   'icon-32.png?v=11',
   'apple-touch-icon.png?v=11'
 ];

@@ -1,12 +1,12 @@
 {
-  "id": "./dashboard-imr.html",
+  "id": "./DASHBOARD-PROSERVICE_APP.html",
   "name": "IMR Dashboard",
   "short_name": "IMR Dashboard",
   "description": "Painel de gestão IMR: clientes, orçamentos, agenda e financeiro.",
   "lang": "pt-BR",
   "dir": "ltr",
-  "start_url": "./dashboard-imr.html",
-  "scope": "./dashboard-imr.html",
+  "start_url": "./DASHBOARD-PROSERVICE_APP.html",
+  "scope": "./DASHBOARD-PROSERVICE_APP.html",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#023072",
@@ -17,13 +17,13 @@
   ],
   "icons": [
     {
-      "src": "icon-pc-192.png?v=12",
+      "src": "icon-pc-192.png?v=14",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-pc-512.png?v=12",
+      "src": "icon-pc-512.png?v=14",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
