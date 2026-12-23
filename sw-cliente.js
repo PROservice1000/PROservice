@@ -1,12 +1,64 @@
-const CACHE='pro-cliente-v4';
-const ASSETS=['./app-cliente.html','./manifest-cliente.json','./icon-cliente-192.png','./icon-cliente-512.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS).catch(()=>{})).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
-// Chrome exige um handler de fetch para considerar o app instalável
-self.addEventListener('fetch',e=>{
-  if(e.request.method!=='GET')return;
-  e.respondWith(fetch(e.request).then(r=>{
-    if(r.ok&&new URL(e.request.url).origin===location.origin){const c=r.clone();caches.open(CACHE).then(x=>x.put(e.request,c))}
-    return r;
-  }).catch(()=>caches.match(e.request).then(r=>r||caches.match('./app-cliente.html'))));
+/* IMR — Service Worker do aplicativo/cartão (modo offline).
+   Guarda o shell do app em cache para o app abrir sem internet.
+   Para atualizar o cache nas próximas versões, mude o número em CACHE. */
+var CACHE = 'imr-cliente-v1';
+var ASSETS = [
+  'app-cliente.html',
+  'cartao-digital-imr.html',
+  'manifest-cliente.json',
+  'icon-cliente-192.png',
+  'icon-cliente-512.png',
+  'icon-cliente-32.png',
+  'apple-touch-icon-cliente.png',
+  'cartao-imr.pdf'
+];
+
+self.addEventListener('install', function (e) {
+  e.waitUntil(
+    caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); })
+      .then(function () { return self.skipWaiting(); })
+  );
+});
+
+self.addEventListener('activate', function (e) {
+  e.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.filter(function (k) { return k !== CACHE && /^(imr|pro)-cliente/.test(k); })
+        .map(function (k) { return caches.delete(k); }));
+    }).then(function () { return self.clients.claim(); })
+  );
+});
+
+self.addEventListener('fetch', function (e) {
+  if (e.request.method !== 'GET') return;
+  var url = new URL(e.request.url);
+  if (url.origin !== self.location.origin) return; // só arquivos do próprio app
+  if (e.request.mode === 'navigate') {
+    // Navegação (abrir o app ou o cartão): tenta a rede, cai para o app em cache.
+    e.respondWith(
+      fetch(e.request).then(function (res) {
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+        }
+        return res;
+      }).catch(function () {
+        return caches.match(e.request, { ignoreSearch: true }).then(function (hit) { return hit || caches.match('app-cliente.html'); });
+      })
+    );
+    return;
+  }
+  // Arquivos (ícones, manifest, PDF): cache primeiro, atualiza em segundo plano.
+  e.respondWith(
+    caches.match(e.request, { ignoreSearch: true }).then(function (hit) {
+      var net = fetch(e.request).then(function (res) {
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+        }
+        return res;
+      }).catch(function () { return hit; });
+      return hit || net;
+    })
+  );
 });
